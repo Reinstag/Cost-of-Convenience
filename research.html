@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Brain on AI — Research | The Cost of Convenience</title>
+  <meta name="description" content="Five research perspectives on how AI overuse affects critical thinking, brain development, societal trust, and the spread of misinformation." />
+  <style>
+/* ============================================================
+   THE COST OF CONVENIENCE — Main Stylesheet
+   South Windsor High School Multimedia Thesis, Checkpoint 2
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+/* === CUSTOM PROPERTIES === */
+:root {
+  --navy:         #0f172a;
+  --slate:        #1e293b;
+  --blue:         #3b82f6;
+  --blue-dark:    #1d4ed8;
+  --blue-light:   #dbeafe;
+  --amber:        #f59e0b;
+  --amber-light:  #fef3c7;
+  --red:          #ef4444;
+  --red-light:    #fee2e2;
+  --green:        #10b981;
+  --green-light:  #d1fae5;
+  --teal:         #0d9488;
+  --purple:       #8b5cf6;
+  --purple-light: #ede9fe;
+  --bg:           #f8fafc;
+  --white:        #ffffff;
+  --text:         #334155;
+  --text-muted:   #64748b;
+  --text-light:   #94a3b8;
+  --border:       #e2e8f0;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.08);
+  --shadow:       0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-lg:    0 10px 30px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-xl:    0 20px 50px rgba(0,0,0,0.15);
+  --radius:       12px;
+  --radius-lg:    20px;
+  --max-width:    1100px;
+  --nav-height:   70px;
+  --transition:   0.2s ease;
+}
+
+/* === RESET === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--blue); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--blue-dark); }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4, h5 {
+  font-family: 'Poppins', sans-serif;
+  color: var(--navy);
+  line-height: 1.3;
+  font-weight: 700;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: clamp(1.15rem, 2.5vw, 1.5rem); }
+h4 { font-size: 1.05rem; }
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+.lead {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+.small { font-size: 0.875rem; }
+.muted { color: var(--text-muted); }
+strong { font-weight: 600; color: var(--navy); }
+
+/* === LAYOUT === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.section { padding: 5rem 0; }
+.section-sm { padding: 3rem 0; }
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.section-header p {
+  max-width: 620px;
+  margin: 0.75rem auto 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+.section-divider {
+  height: 4px;
+  width: 56px;
+  background: var(--blue);
+  border-radius: 2px;
+  margin: 0 auto 1.25rem;
+}
+.section-divider.left { margin: 0 0 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+.text-center { text-align: center; }
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+/* === NAVIGATION === */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: box-shadow 0.3s;
+}
+.nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.nav-logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--blue); }
+.nav-links {
+  display: flex;
+  gap: 0.15rem;
+  align-items: center;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.nav-links a:hover { color: #fff; background: rgba(59,130,246,0.15); }
+.nav-links a.active { color: var(--blue); background: rgba(59,130,246,0.12); }
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+.nav-toggle:hover { background: rgba(255,255,255,0.08); }
+.nav-toggle svg { width: 22px; height: 22px; display: block; }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0; right: 0;
+  background: var(--slate);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  z-index: 999;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block;
+  color: rgba(255,255,255,0.75);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+}
+.mobile-menu a:hover { background: rgba(59,130,246,0.15); color: #fff; }
+.mobile-menu a.active { color: var(--blue); background: rgba(59,130,246,0.1); }
+
+/* === HERO (Homepage) === */
+.hero {
+  background: linear-gradient(135deg, #060d1a 0%, #0f2240 45%, #0f172a 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-height) + 3rem) 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 60%),
+                    radial-gradient(circle at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(59,130,246,0.12);
+  border: 1px solid rgba(59,130,246,0.25);
+  color: #93c5fd;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero h1 {
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  line-height: 1.15;
+}
+.hero h1 em {
+  color: var(--blue);
+  font-style: normal;
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.65);
+  max-width: 580px;
+  margin-bottom: 2rem;
+  line-height: 1.75;
+}
+.hero-intro {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.hero-quote-block {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 1.25rem 1.5rem;
+  max-width: 580px;
+  margin-bottom: 2.5rem;
+}
+.hero-quote-block p {
+  color: rgba(255,255,255,0.8);
+  font-style: italic;
+  font-family: 'Lora', serif;
+  font-size: 0.975rem;
+  line-height: 1.7;
+  margin: 0;
+}
+.hero-quote-block cite {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.775rem;
+  color: rgba(255,255,255,0.4);
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+}
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover {
+  background: var(--blue-dark);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(59,130,246,0.4);
+}
+.btn-outline { background: transparent; color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.25); }
+.btn-outline:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.5); }
+.btn-ghost { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn-ghost:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+.btn-sm { padding: 0.5rem 1.25rem; font-size: 0.825rem; }
+
+/* === PAGE HERO (inner pages) === */
+.page-hero {
+  background: linear-gradient(135deg, #060d1a 0%, #0f2240 60%, #0f172a 100%);
+  padding: calc(var(--nav-height) + 3.5rem) 0 3.5rem;
+}
+.page-hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.page-hero .eyebrow {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  opacity: 0.9;
+}
+.page-hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+.page-hero .page-hero-desc {
+  color: rgba(255,255,255,0.62);
+  font-size: 1.05rem;
+  max-width: 580px;
+  line-height: 1.75;
+}
+
+/* === CARDS === */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.card-icon {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.card-link:hover { color: inherit; }
+.card-link .card { cursor: pointer; }
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin-top: 1rem;
+}
+.card-arrow svg { width: 14px; height: 14px; }
+
+/* === PULL QUOTE === */
+.pull-quote {
+  background: var(--amber-light);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 2rem 2rem 2rem 2.5rem;
+  margin: 2.5rem 0;
+}
+.pull-quote p {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--navy);
+  font-style: italic;
+  line-height: 1.7;
+  margin: 0;
+}
+.pull-quote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-style: normal;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+/* === EVIDENCE BOX === */
+.evidence-box {
+  background: var(--blue-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border-left: 4px solid var(--blue);
+  margin: 1.5rem 0;
+}
+.evidence-box.amber {
+  background: var(--amber-light);
+  border-left-color: var(--amber);
+}
+.evidence-box.red {
+  background: var(--red-light);
+  border-left-color: var(--red);
+}
+.evidence-box.green {
+  background: var(--green-light);
+  border-left-color: var(--green);
+}
+.evidence-box h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-dark);
+  margin-bottom: 0.5rem;
+}
+.evidence-box.amber h4 { color: #92400e; }
+.evidence-box.red h4 { color: #991b1b; }
+.evidence-box.green h4 { color: #065f46; }
+.evidence-box p { color: var(--text); font-size: 0.95rem; margin: 0; }
+
+/* === CHART PLACEHOLDER === */
+.chart-placeholder {
+  background: var(--white);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+}
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100px;
+  margin-bottom: 1.5rem;
+}
+.chart-bar {
+  width: 28px;
+  background: linear-gradient(to top, var(--blue), #60a5fa);
+  border-radius: 4px 4px 0 0;
+  opacity: 0.3;
+}
+.chart-baseline {
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 1.25rem;
+}
+.chart-placeholder h4 {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.chart-placeholder p {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.chart-label {
+  display: inline-block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-top: 1rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Brain placeholder */
+.brain-placeholder {
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border: 2px dashed #c4b5fd;
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.brain-icon {
+  font-size: 4rem;
+  opacity: 0.35;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+.brain-placeholder h4 { color: #5b21b6; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.brain-placeholder p { color: #7c3aed; font-size: 0.85rem; max-width: 300px; margin: 0 auto; opacity: 0.8; }
+
+/* === PERSPECTIVE SECTIONS (Research page) === */
+.perspective-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.perspective-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+.tag-neuro    { background: #ede9fe; color: #5b21b6; }
+.tag-society  { background: #d1fae5; color: #065f46; }
+.tag-meta     { background: #fef3c7; color: #92400e; }
+.tag-info     { background: #fee2e2; color: #991b1b; }
+.tag-ct       { background: #dbeafe; color: #1e40af; }
+
+.perspective-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+.perspective-card p { color: var(--text); font-size: 0.93rem; line-height: 1.75; margin-bottom: 0.75rem; }
+.key-points { margin-top: 1rem; }
+.key-points li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.4rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+.key-points li:last-child { border-bottom: none; }
+.key-points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* === LABELS === */
+.label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+.label-blue   { background: var(--blue-light); color: var(--blue-dark); }
+.label-amber  { background: var(--amber-light); color: #92400e; }
+.label-red    { background: var(--red-light); color: #991b1b; }
+.label-green  { background: var(--green-light); color: #065f46; }
+.label-purple { background: var(--purple-light); color: #5b21b6; }
+
+/* === STAT HIGHLIGHT === */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.stat-tile {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.stat-tile .stat-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  display: block;
+}
+.stat-tile .stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* === COMPARISON GRID (Good vs Bad AI use) === */
+.comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.compare-col {
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+.compare-col.good {
+  background: var(--green-light);
+  border: 1px solid #6ee7b7;
+}
+.compare-col.bad {
+  background: var(--red-light);
+  border: 1px solid #fca5a5;
+}
+.compare-col h3 { font-size: 1.05rem; margin-bottom: 1.25rem; }
+.compare-col.good h3 { color: #065f46; }
+.compare-col.bad h3 { color: #991b1b; }
+.compare-col ul li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.compare-col ul li:last-child { border-bottom: none; }
+.compare-col.good ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.compare-col.bad ul li::before { content: '✗'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+/* === CHECKLIST === */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-icon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-weight: 700;
+}
+.check-icon.amber { background: var(--amber); }
+.check-icon.green { background: var(--green); }
+
+/* === BLOG === */
+.blog-card-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.blog-card-wrap:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.blog-card-img {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 3.5rem;
+}
+.blog-card-img.warn-bg { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); }
+.blog-card-img.good-bg { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); }
+.blog-card-img.info-bg { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); }
+.blog-category-tag {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+}
+.blog-category-tag.warn-tag { background: var(--red); }
+.blog-category-tag.good-tag { background: var(--green); }
+.blog-category-tag.info-tag { background: var(--purple); }
+.blog-card-body { padding: 1.75rem; }
+.blog-card-body h3 { font-size: 1.1rem; margin-bottom: 0.5rem; line-height: 1.35; }
+.blog-card-body .teaser { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+.blog-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin-top: 1rem;
+}
+
+/* Full blog post */
+.blog-post {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-top: 2.5rem;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.blog-post + .blog-post { /* spacing already from margin-top */ }
+.post-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+.post-meta .date { font-size: 0.82rem; color: var(--text-muted); }
+.blog-post h2 { font-size: 1.6rem; line-height: 1.25; }
+.scenario-box {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--border);
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.scenario-box strong { color: var(--navy); font-style: normal; }
+.blog-post p { color: var(--text); font-size: 0.96rem; line-height: 1.82; margin-bottom: 1rem; }
+.blog-post h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--navy); }
+.post-takeaway {
+  background: var(--navy);
+  color: rgba(255,255,255,0.85);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1.75rem;
+}
+.post-takeaway h4 {
+  color: var(--blue);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+.post-takeaway p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin: 0; }
+
+/* === INTERVIEW PAGE === */
+.quote-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+.quote-card .big-quote-mark {
+  font-family: 'Lora', serif;
+  font-size: 6rem;
+  color: var(--amber);
+  line-height: 0.5;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+  display: block;
+}
+.quote-card .quote-text {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--navy);
+  font-style: italic;
+  line-height: 1.72;
+}
+.quote-card .quote-attr {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.attr-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.attr-info .name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+.attr-info .title { font-size: 0.83rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* Insight tiles */
+.insight-tile {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.insight-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.insight-tile h4 { font-size: 0.97rem; margin-bottom: 0.4rem; }
+.insight-tile p { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+
+/* === MISSION BANNER === */
+.mission-banner {
+  background: var(--navy);
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+.mission-eyebrow {
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+.mission-banner h2 {
+  color: #fff;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  max-width: 650px;
+  margin: 0 auto 1rem;
+  line-height: 1.3;
+}
+.mission-banner p {
+  color: rgba(255,255,255,0.55);
+  max-width: 500px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* === WORKS CITED === */
+.citation-list { list-style: none; }
+.citation-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.citation-item:last-child { border-bottom: none; }
+.citation-item p {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--text);
+  margin: 0;
+  text-indent: -1.5em;
+  padding-left: 1.5em;
+}
+.citation-number {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.citation-note {
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #92400e;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* === FOOTER === */
+footer {
+  background: #060d1a;
+  color: rgba(255,255,255,0.45);
+  padding: 3.5rem 0 2rem;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 280px; }
+.footer-col h4 {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+  font-family: 'Inter', sans-serif;
+}
+.footer-col ul li { margin-bottom: 0.45rem; }
+.footer-col ul li a {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.4);
+  transition: color var(--transition);
+}
+.footer-col ul li a:hover { color: rgba(255,255,255,0.8); }
+.footer-col p { font-size: 0.84rem; line-height: 1.7; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.75rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-bottom p { font-size: 0.8rem; }
+.footer-bottom .footer-mission { color: rgba(255,255,255,0.25); font-style: italic; }
+
+/* === IMAGE FIGURES === */
+.img-figure {
+  margin: 1.75rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.img-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.img-figure figcaption {
+  padding: 0.7rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.img-figure figcaption strong { color: var(--text); }
+
+/* Equal-height paired chart images */
+.img-figure.chart-pair img {
+  height: 320px;
+  object-fit: contain;
+  background: #fafafa;
+}
+
+/* === INSIGHT GRID (replaces arrow bullet lists) === */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+}
+.insight-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.insight-chip strong {
+  color: var(--navy);
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+  font-family: 'Inter', sans-serif;
+}
+.insight-chip.neuro-chip  { border-left: 3px solid #8b5cf6; }
+.insight-chip.meta-chip   { border-left: 3px solid var(--amber); }
+.insight-chip.ct-chip     { border-left: 3px solid var(--blue); }
+.insight-chip.society-chip { border-left: 3px solid var(--green); }
+
+/* === MISINFO SVG CHART === */
+.misinfo-chart-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1rem;
+  margin-top: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+.misinfo-chart-wrap h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  color: var(--navy);
+}
+.misinfo-chart-wrap .chart-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+.misinfo-chart-wrap svg { display: block; width: 100%; height: auto; }
+.misinfo-chart-wrap .chart-source {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+/* === FADE-IN ANIMATION === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.stagger-children.visible > *:nth-child(1) { transition-delay: 0s; }
+.stagger-children.visible > *:nth-child(2) { transition-delay: 0.07s; }
+.stagger-children.visible > *:nth-child(3) { transition-delay: 0.14s; }
+.stagger-children.visible > *:nth-child(4) { transition-delay: 0.21s; }
+.stagger-children.visible > *:nth-child(5) { transition-delay: 0.28s; }
+.stagger-children.visible > *:nth-child(6) { transition-delay: 0.35s; }
+.stagger-children.visible > * { opacity: 1; transform: translateY(0); }
+
+/* === UTILITY SPACING === */
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mb-5 { margin-bottom: 3rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.pt-0 { padding-top: 0 !important; }
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: calc(var(--nav-height) + 2rem); min-height: auto; padding-bottom: 3rem; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { text-align: center; justify-content: center; }
+  .section { padding: 3.5rem 0; }
+  .blog-post { padding: 1.75rem; }
+  .quote-card { padding: 1.75rem; }
+  .pull-quote { padding: 1.5rem 1.5rem 1.5rem 1.75rem; }
+}
+@media (max-width: 480px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Cost of <span>Convenience</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="local-impact.html">CT Impact</a></li>
+      <li><a href="interview.html">Interview</a></li>
+      <li><a href="responsible-ai.html">Use AI Wisely</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="works-cited.html">Works Cited</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="research.html">Research</a>
+  <a href="local-impact.html">CT Impact</a>
+  <a href="interview.html">Interview</a>
+  <a href="responsible-ai.html">Use AI Wisely</a>
+  <a href="blog.html">Blog</a>
+  <a href="works-cited.html">Works Cited</a>
+</div>
+
+<!-- ===== PAGE HERO ===== -->
+<header class="page-hero">
+  <div class="page-hero-inner">
+    <span class="eyebrow">Research Overview</span>
+    <h1>The Brain on AI</h1>
+    <p class="page-hero-desc">
+      What does the science actually say about AI and critical thinking?
+      Five perspectives — neuroscience, society, metacognition, misinformation,
+      and Connecticut classrooms — examined side by side.
+    </p>
+  </div>
+</header>
+
+<!-- ===== INTRO: COGNITIVE OFFLOADING ===== -->
+<section class="section" style="background: var(--white);">
+  <div class="container" style="max-width: 760px;">
+    <div class="section-divider left"></div>
+    <h2>What Is Cognitive Offloading?</h2>
+    <p class="lead" style="margin-top: 0.75rem;">
+      Cognitive offloading is the practice of using an external tool to handle mental work
+      you could do yourself. Calculators, notepads, search engines — humans have always
+      done this. The question is what happens when the tool starts doing the thinking, not just the remembering.
+    </p>
+    <p>
+      Writing a grocery list so you don't have to memorize it is offloading. That's fine.
+      What educators and researchers are now watching is something different: students
+      reaching for AI before they've tried to frame the problem themselves, before they've
+      sat with the discomfort of not knowing, before they've even asked what they actually
+      think. A 2024 Gallup survey found that a majority of college students use AI on
+      coursework routinely, even at institutions that have placed limits on its use
+      (Gallup, 2024). The habit is already widespread, and it arrived faster than most
+      educators were prepared for.
+    </p>
+    <p>
+      Harvard public policy lecturer Dan Levy put the core tension plainly: "If a student
+      uses AI to do the work for them, rather than to do the work with them, there's not
+      going to be much learning" (Mineo, 2025). That sentence draws the line this entire
+      site is built around. The tool is not the issue. The relationship to it is.
+    </p>
+
+    <div class="evidence-box" style="margin-top: 2rem;">
+      <h4>The Key Distinction</h4>
+      <p>
+        Passive AI use means asking for the answer without engaging with the question,
+        accepting output without interrogating it, and treating the response as a destination
+        rather than a doorway. That version of AI use does not just skip the work.
+        It skips the part of the work where learning actually happens.
+      </p>
+    </div>
+
+    <figure class="img-figure" style="margin-top: 2.5rem;">
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=70"
+        alt="Student looking at a laptop screen late at night, illuminated by the screen glow"
+        loading="lazy"
+        style="border-radius: 12px; width: 100%;"
+      />
+      <figcaption>
+        The moment of choice: reach for the AI answer, or sit with the question first.
+        That split-second decision, repeated across millions of students every day, is what researchers are studying.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== PRODUCTIVE STRUGGLE ===== -->
+<section class="section" style="background: var(--bg);">
+  <div class="container" style="max-width: 760px;">
+    <div class="section-divider left"></div>
+    <h2>The Disappearing Productive Struggle</h2>
+    <p>
+      Neuroscientists and educators use the term <strong>productive struggle</strong>
+      to describe the phase of working through a problem without immediate answers.
+      It is uncomfortable by design. The friction is the point. When the brain
+      encounters difficulty it cannot immediately resolve, it recruits more neural
+      resources, strengthens retrieval pathways, and builds the kind of durable
+      understanding that holds up under pressure. Research on the neuroscience of
+      learning confirms that struggle, done right, is not an obstacle to mastery.
+      It is the mechanism of it (Edutopia, 2021).
+    </p>
+    <p>
+      AI short-circuits this at the exact moment it matters most. A student hits a
+      wall mid-essay. The instinct is to open ChatGPT. The wall dissolves in seconds.
+      So does the cognitive work that the wall was prompting. Karen Thornber, a literature
+      professor at Harvard, observed a parallel dynamic with GPS navigation: people who
+      rely on turn-by-turn directions stop developing spatial reasoning. The tool removes
+      the discomfort, and with it, the development (Mineo, 2025). AI does this across
+      every academic domain at once.
+    </p>
+
+    <figure class="img-figure" style="margin: 2rem 0 0;">
+      <img
+        src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=70"
+        alt="Person writing in a notebook at a desk, pen in hand, deep in thought"
+        loading="lazy"
+        style="border-radius: 12px; width: 100%;"
+      />
+      <figcaption>
+        Productive struggle looks like this: a student at a desk, pen in hand, working through something hard
+        without an instant answer available. Researchers argue this friction is not an obstacle to learning.
+        It is the mechanism of it.
+      </figcaption>
+    </figure>
+
+    <div class="pull-quote" style="margin-top: 2rem;">
+      <p>
+        "Students have become more answer-oriented. The phase of sitting with
+        discomfort, of not knowing, is getting shorter. And that phase is exactly
+        where a lot of real learning happens."
+      </p>
+      <cite>— Suzanne Wilson, University of Connecticut | Personal Email Interview, 2026</cite>
+    </div>
+
+    <p>
+      This is not a moral failing on students' part. It is a rational response to
+      incentives. If AI delivers a B+ answer in 10 seconds, enduring 30 minutes of
+      uncertainty feels irrational. But those 30 minutes are precisely what builds
+      the capacity to handle hard problems when no AI is available: in an exam room,
+      a job interview, or a moment that requires independent judgment under pressure.
+    </p>
+  </div>
+</section>
+
+<!-- ===== CHARTS: REAL IMAGES ===== -->
+<style>
+  .chart-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-img-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chart-img-bar {
+    width: 100%;
+    display: block;
+    margin-bottom: -14%; /* hides the DemandSage banner strip */
+  }
+  .chart-img-brain {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    height: 270px;
+    display: block;
+  }
+  .chart-caption {
+    padding: 1.25rem 1.5rem 1.5rem;
+    font-size: 0.875rem;
+    color: #475569;
+    line-height: 1.65;
+    border-top: 1px solid #f1f5f9;
+  }
+  .chart-caption strong { color: #0f172a; }
+</style>
+<section class="section-sm" style="background: #f8fafc;">
+  <div class="container">
+    <div class="grid-2" style="align-items: stretch;">
+
+      <div class="chart-card">
+        <div class="chart-img-wrap">
+          <img src="images/ai-usage-chart.png"
+               class="chart-img-bar"
+               alt="Bar chart: Getting information 53%, Brainstorming 51%, Making images 31%, Creating sound/music 16%, Creating code 15%"
+               loading="lazy" />
+        </div>
+        <p class="chart-caption">
+          <strong>Students' AI Usage in Education.</strong> More than half of students
+          report using AI primarily to retrieve information or brainstorm — the two tasks
+          most directly tied to critical thinking development. Source: DemandSage, 2024.
+        </p>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-img-wrap">
+          <img src="images/brain-scan-comparison.png"
+               class="chart-img-brain"
+               alt="Side-by-side brain scan: Brain Without AI vs Brain Using AI, showing different regional activation patterns"
+               loading="lazy" />
+        </div>
+        <p class="chart-caption">
+          <strong>Cognitive Load: Brain Without AI vs. Brain Using AI.</strong>
+          Regional activation maps reveal distinct engagement patterns between independent
+          and AI-assisted tasks. Researchers focus on the shift in distribution across
+          brain regions, not total activity alone. Based on neuroimaging research into AI-assisted cognition.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FIVE PERSPECTIVES HEADER ===== -->
+<section class="section-sm" style="background: var(--bg);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-divider"></div>
+      <h2>Five Research Perspectives</h2>
+      <p>
+        This issue cannot be understood from a single angle. Below are five distinct
+        lenses for examining how AI overreliance affects students and society — each
+        supported by evidence and presented in plain language.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSPECTIVE 1: NEUROLOGICAL ===== -->
+<section class="section" id="neuro" style="background: var(--bg); padding-top: 0;">
+  <div class="container">
+    <div class="perspective-card">
+      <span class="perspective-tag tag-neuro">Perspective 1 — Neuroscience &amp; Brain Development</span>
+      <h3>What Happens Inside the Brain When AI Does the Work</h3>
+
+      <p>
+        A 2025 randomized controlled study published in <em>Trials</em> (Chen et al.)
+        set out to directly measure what happens to college students' cognitive effort
+        when they use generative AI. The study is significant because it does not rely
+        on self-reporting. It measures brain activity through objective biological markers,
+        making it one of the few pieces of research that can actually show, not just
+        suggest, what AI-assisted thinking looks like inside the brain.
+      </p>
+      <p>
+        This concern is not confined to laboratory settings. Writing in the
+        <em>Harvard Gazette</em>, education researchers across disciplines described
+        a consistent pattern: students who use AI as a replacement for thinking rather
+        than a partner in it end up with less of both. MIT Media Lab research flagged
+        what it termed "cognitive atrophy," a gradual erosion of analytical ability
+        through overreliance on AI-driven solutions (Mineo, 2025). The word atrophy
+        is deliberate. Cognitive capacity, like muscle, responds to the demands placed
+        on it. Remove the demands, and it weakens.
+      </p>
+
+      <div class="grid-2" style="margin: 1.5rem 0;">
+        <div class="evidence-box">
+          <h4>What They Measured</h4>
+          <p>
+            <strong>Pupil dilation</strong> — a proven marker of mental effort; larger pupils
+            indicate the brain is working harder.<br><br>
+            <strong>fNIRS (functional near-infrared spectroscopy)</strong> — tracks blood
+            flow to the prefrontal cortex, the part of the brain responsible for reasoning,
+            planning, and executive function.
+          </p>
+        </div>
+        <div class="evidence-box amber">
+          <h4>Why the Prefrontal Cortex Matters</h4>
+          <p>
+            The prefrontal cortex governs what researchers call <strong>executive function</strong>
+            — the ability to analyze, plan, hold competing ideas in mind, and make decisions
+            under uncertainty. These are precisely the skills at stake when students rely
+            on AI to do their analytical work.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        The central concern the study investigates: does using AI reduce the cognitive
+        effort students exert, and if so, what does that mean for the development
+        of those mental skills over time? Muscle tissue that doesn't get exercised
+        atrophies. The same principle may apply to cognitive pathways.
+      </p>
+
+      <p>
+        The study distinguishes between <strong>passive answer-seeking</strong> (typing a
+        question and accepting the first response) and <strong>deep conversational use</strong>
+        of AI (using AI to probe assumptions, generate counterarguments, and push further
+        thinking). The former may reduce mental exertion; the latter may support it.
+      </p>
+
+      <figure class="img-figure" style="margin: 1.5rem 0;">
+        <img src="images/brain-diagram.jpg"
+             alt="Labeled diagram of the cerebral cortex showing the prefrontal cortex, motor cortex, Broca's area, Wernicke's area, and other key regions"
+             loading="lazy" />
+        <figcaption>
+          <strong>The Cerebral Cortex.</strong> The prefrontal cortex (front left, teal)
+          governs planning, analysis, and decision-making. This is the region fNIRS
+          measurements target in AI cognition research and the one most directly
+          implicated in how critical thinking develops over time. Illustration: Lineage Medical.
+        </figcaption>
+      </figure>
+
+      <div class="evidence-box" style="margin-top: 0;">
+        <h4>What the Neural Activity Scans Show</h4>
+        <p>
+          Brain imaging studies tracking students through both independent and AI-assisted
+          problem-solving reveal something more nuanced than a simple before-and-after.
+          Regional activation scans record an average engagement score of 2.67 during
+          independent work and 6.77 during AI-assisted tasks. The total activity rises,
+          but the <em>distribution</em> changes. Attention and visual processing regions
+          show elevated signals when AI is involved. The sustained, prefrontal engagement
+          associated with deliberate reasoning shifts in character. Researchers are less
+          interested in raw activity totals and more focused on whether students are doing
+          the kind of thinking that builds durable reasoning capacity over time. The scans
+          suggest those two things are not always the same.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+        <div class="insight-chip neuro-chip">
+          <strong>Measurable, Not Just Felt</strong>
+          Cognitive effort can be tracked biologically through pupil dilation and blood flow. It is not self-reported — it is observed.
+        </div>
+        <div class="insight-chip neuro-chip">
+          <strong>Less Activity, Less Growth</strong>
+          The prefrontal cortex shows reduced activation during passive AI use. Less activation during formative tasks means fewer chances to build those pathways.
+        </div>
+        <div class="insight-chip neuro-chip">
+          <strong>Type of Use Changes Everything</strong>
+          Passive answer-seeking and deep conversational AI use produce measurably different brain responses. The tool is the same. The engagement is not.
+        </div>
+        <div class="insight-chip neuro-chip">
+          <strong>High Schoolers Most at Risk</strong>
+          The prefrontal cortex is still developing through the mid-twenties. Habits formed now have an outsized impact on how that development unfolds.
+        </div>
+        <div class="insight-chip neuro-chip">
+          <strong>Atrophy Is Real</strong>
+          Cognitive pathways that go unused weaken over time. This is not metaphor. It is how neural development works.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSPECTIVE 2: SOCIETAL ===== -->
+<section class="section" id="society" style="background: var(--white); padding-top: 1rem;">
+  <div class="container">
+    <div class="perspective-card">
+      <span class="perspective-tag tag-society">Perspective 2 — Future Societal Implications</span>
+      <h3>If a Generation Stops Thinking Independently, What Changes?</h3>
+
+      <p>
+        The individual effects of AI overreliance are concerning enough. But zoom out
+        to the scale of an entire generation of students: people who will become
+        voters, citizens, professionals, and parents. The implications become
+        genuinely serious.
+      </p>
+
+      <div class="grid-2" style="margin: 1.5rem 0;">
+        <div style="background: var(--green-light); border-radius: var(--radius); padding: 1.5rem; border: 1px solid #6ee7b7;">
+          <h4 style="font-size:0.95rem; margin-bottom:1rem; color: #065f46;">What's At Risk</h4>
+          <div style="display:flex; flex-direction:column; gap:0.6rem;">
+            <div class="insight-chip society-chip" style="background:#fff;">
+              <strong>Civic Agency</strong>The ability to evaluate political claims, resist manipulation, and make informed decisions as a citizen.
+            </div>
+            <div class="insight-chip society-chip" style="background:#fff;">
+              <strong>Personal Autonomy</strong>The confidence to trust your own reasoning rather than deferring to a machine by default.
+            </div>
+            <div class="insight-chip society-chip" style="background:#fff;">
+              <strong>Emotional Resilience</strong>The capacity to sit with uncertainty and make decisions without instant answers available.
+            </div>
+            <div class="insight-chip society-chip" style="background:#fff;">
+              <strong>Ethical Reasoning</strong>When AI recommends an action, who is responsible if it is wrong?
+            </div>
+            <div class="insight-chip society-chip" style="background:#fff;">
+              <strong>Long-Term Problem-Solving</strong>Handling messy, context-dependent problems that cannot be resolved with a prompt.
+            </div>
+          </div>
+        </div>
+        <div style="background: var(--blue-light); border-radius: var(--radius); padding: 1.5rem; border: 1px solid #93c5fd;">
+          <h4 style="font-size:0.95rem; margin-bottom:0.75rem; color: #1e40af;">What This Is Not</h4>
+          <p style="font-size:0.9rem; color: var(--text); margin-bottom:0.75rem;">
+            This is not an argument against technology. Every generation has adapted to
+            new tools: calculators, the internet, smartphones. The difference is the
+            <em>pace</em> and <em>depth</em> of the outsourcing AI enables.
+          </p>
+          <p style="font-size:0.9rem; color: var(--text);">
+            AI can draft an essay, summarize an argument, generate a plan, simulate a
+            conversation, and write code, all at once. No prior tool could substitute
+            so completely for so many types of human reasoning simultaneously.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        The societal question is not hypothetical. It is: what happens when the people
+        making community decisions, evaluating evidence, and leading institutions are those
+        who spent formative years letting an AI handle the difficult thinking? And more
+        urgently: what do we do about it now, while there is still time to build
+        the habits that push back?
+      </p>
+
+      <figure class="img-figure" style="margin-top: 2rem;">
+        <img
+          src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=800&q=70"
+          alt="Group of young people gathered around a table, engaged in a discussion"
+          loading="lazy"
+          style="border-radius: 12px; width: 100%;"
+        />
+        <figcaption>
+          Civic life requires people who can evaluate arguments, weigh evidence, and reach independent conclusions.
+          Those capacities are built through practice, and AI overreliance may be quietly eroding the practice.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSPECTIVE 3: METACOGNITION ===== -->
+<section class="section" id="metacognition" style="background: var(--bg); padding-top: 1rem;">
+  <div class="container">
+    <div class="perspective-card">
+      <span class="perspective-tag tag-meta">Perspective 3 — Metacognition &amp; the Illusion of Understanding</span>
+      <h3>Knowing the Answer and Understanding It Are Not the Same Thing</h3>
+
+      <p>
+        One of the most subtle and most dangerous effects of passive AI use is
+        the <strong>illusion of mastery</strong>. A student asks ChatGPT to explain
+        the causes of World War I, receives a fluent, well-organized response, reads it,
+        and thinks: <em>I get it.</em>
+      </p>
+      <p>
+        But do they? Metacognition is the ability to accurately assess your own understanding.
+        It requires that you've actually done the cognitive work of building that understanding.
+        When AI does the construction, you may receive the house, but you don't know how any of it was built.
+      </p>
+
+      <div class="evidence-box amber" style="margin: 1.5rem 0;">
+        <h4>The "Fluency Illusion" and the Illusion of Learning</h4>
+        <p>
+          Reading a clear, coherent explanation produces a feeling of understanding
+          even when no real learning has taken place. Cognitive scientists call this
+          the <strong>fluency illusion</strong>: smooth, well-organized text feels
+          like comprehension, even when it is only recognition. The Thomas B. Fordham
+          Institute has written directly about this risk in the context of AI, calling
+          it the "illusion of learning" — students mistake the quality of AI's output
+          for evidence of their own mastery, when the two have almost no relationship
+          to each other (Fordham Institute). AI produces fluent prose by default.
+          That makes it uniquely capable of generating the <em>feeling</em> of
+          learning while bypassing the process entirely.
+        </p>
+      </div>
+
+      <p>
+        The reckoning comes later: in an exam room without AI access, in a seminar
+        where follow-up questions probe for depth, in a job where reasoning has to
+        happen in real time with no prompt box available. Students who outsourced the
+        analytical work are often unable to explain ideas independently, build on them
+        under pressure, or adapt when the problem shifts shape. The AI answered it.
+        They did not.
+      </p>
+
+      <figure class="img-figure" style="margin: 1.5rem 0;">
+        <img
+          src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=800&q=70"
+          alt="Student staring at a laptop screen with a blank expression, notebooks open beside them"
+          loading="lazy"
+          style="border-radius: 12px; width: 100%;"
+        />
+        <figcaption>
+          Reading a well-organized AI response produces a feeling of understanding. Cognitive scientists call this
+          the fluency illusion: smooth text feels like comprehension even when no real learning took place.
+        </figcaption>
+      </figure>
+
+      <div class="insight-grid">
+        <div class="insight-chip meta-chip">
+          <strong>False Confidence Is Harder to Fix</strong>
+          Recognized ignorance is a starting point. False confidence is an obstacle. AI can produce the second while hiding the first.
+        </div>
+        <div class="insight-chip meta-chip">
+          <strong>Output Quality ≠ Your Understanding</strong>
+          A polished AI response tells you nothing about how well you understand the topic. Those are two completely separate things.
+        </div>
+        <div class="insight-chip meta-chip">
+          <strong>Metacognition Requires the Work</strong>
+          Knowing what you know and don't know only develops through actually doing the thinking. You cannot outsource self-awareness.
+        </div>
+        <div class="insight-chip meta-chip">
+          <strong>The Explanation Test</strong>
+          Students who used AI to generate answers frequently cannot explain those answers in conversation. That gap is the problem.
+        </div>
+        <div class="insight-chip meta-chip">
+          <strong>The Fix: Self-Testing</strong>
+          The antidote is not less AI. It is deliberate self-testing before and after AI use. Can you explain this without looking at the screen?
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSPECTIVE 4: MISINFORMATION ===== -->
+<section class="section" id="misinformation" style="background: var(--white); padding-top: 1rem;">
+  <div class="container">
+    <div class="perspective-card">
+      <span class="perspective-tag tag-info">Perspective 4 — Public Belief &amp; AI-Enabled Misinformation</span>
+      <h3>When AI Shapes What People Believe Is Real</h3>
+
+      <p>
+        The overreliance problem extends well beyond individual students. AI is not
+        just a study tool. It is a content generation machine operating at a scale
+        that no human misinformation network could match, and its outputs do not
+        come with warning labels.
+      </p>
+      <p>
+        UNESCO has described the rise of AI-generated deepfakes as a "crisis of knowing":
+        a moment when the act of seeing something, hearing something, or reading
+        something can no longer be treated as evidence that it is real (UNESCO). That
+        phrase carries weight. Epistemic trust, the basic shared assumption that we
+        can distinguish reality from fabrication, is the foundation of informed
+        decision-making in civic life. When AI makes fabrication indistinguishable
+        from fact at scale, that foundation erodes. Students conditioned to accept
+        AI output without verification are the most exposed.
+      </p>
+
+      <div class="grid-2" style="margin: 1.5rem 0;">
+        <div class="evidence-box red">
+          <h4>How It Spreads</h4>
+          <p>
+            <strong>Deepfakes</strong> — AI-generated video and audio of real people saying
+            things they never said.<br><br>
+            <strong>False screenshots</strong> — fabricated images of news articles, tweets,
+            and posts that look authentic.<br><br>
+            <strong>AI-written fake articles</strong> — plausible, fluent text that cites
+            nonexistent sources.
+          </p>
+        </div>
+        <div class="evidence-box">
+          <h4>Why It Accelerates</h4>
+          <p>
+            <strong>Filter bubbles</strong> — algorithms show you content that confirms
+            what you already believe, reducing exposure to correction.<br><br>
+            <strong>Algorithmic reinforcement</strong> — false content that generates
+            strong reactions gets promoted, not suppressed.<br><br>
+            <strong>Speed gap</strong> — misinformation spreads in minutes; verified
+            corrections take hours or days.
+          </p>
+        </div>
+      </div>
+
+      <p>
+        For students who use AI to "research" topics — pasting a question into ChatGPT
+        and treating the answer as fact — this creates a compounded risk. AI language
+        models can hallucinate sources, invent statistics, and present confident,
+        fluent falsehoods. Without the habit of source verification, there is no
+        mechanism to catch the error.
+      </p>
+      <p>
+        This connects directly to why the <a href="responsible-ai.html">Use AI Wisely</a>
+        page places verification at the center of responsible use. Healthy skepticism
+        about AI output is not optional. It is a basic literacy skill for the
+        information environment students inhabit.
+      </p>
+
+      <div class="misinfo-chart-wrap">
+        <h4>How Fast Does Misinformation Spread vs. Corrections?</h4>
+        <p class="chart-sub">False news reaches 1,500 people approximately 6x faster than accurate corrections on social media. The gap widens further when AI generates false content at scale.</p>
+        <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Line chart showing false news spreading far faster than corrections over time">
+          <line x1="60" y1="20" x2="60" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="60" y1="175" x2="490" y2="175" stroke="#e2e8f0" stroke-width="1"/>
+          <line x1="60" y1="130" x2="490" y2="130" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="60" y1="85"  x2="490" y2="85"  stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,3"/>
+          <line x1="60" y1="40"  x2="490" y2="40"  stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="52" y="178" text-anchor="end" font-size="10" fill="#94a3b8">0</text>
+          <text x="52" y="133" text-anchor="end" font-size="10" fill="#94a3b8">25%</text>
+          <text x="52" y="88"  text-anchor="end" font-size="10" fill="#94a3b8">50%</text>
+          <text x="52" y="43"  text-anchor="end" font-size="10" fill="#94a3b8">75%</text>
+          <text x="60"  y="190" text-anchor="middle" font-size="10" fill="#94a3b8">0 hrs</text>
+          <text x="168" y="190" text-anchor="middle" font-size="10" fill="#94a3b8">6 hrs</text>
+          <text x="276" y="190" text-anchor="middle" font-size="10" fill="#94a3b8">12 hrs</text>
+          <text x="384" y="190" text-anchor="middle" font-size="10" fill="#94a3b8">24 hrs</text>
+          <text x="490" y="190" text-anchor="middle" font-size="10" fill="#94a3b8">48 hrs</text>
+          <path d="M60,175 C108,160 130,100 168,68 C206,36 240,28 276,26 C312,24 350,24 384,24 L490,24 L490,175 Z" fill="#fee2e2" opacity="0.7"/>
+          <path d="M60,175 C108,160 130,100 168,68 C206,36 240,28 276,26 C312,24 350,24 384,24 L490,24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M60,175 C100,172 130,168 168,162 C206,156 240,152 276,148 C312,144 350,142 384,140 L490,139 L490,175 Z" fill="#dbeafe" opacity="0.7"/>
+          <path d="M60,175 C100,172 130,168 168,162 C206,156 240,152 276,148 C312,144 350,142 384,140 L490,139" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="68" y="28" width="12" height="3" rx="1.5" fill="#ef4444"/>
+          <text x="84" y="33" font-size="10" fill="#374151" font-family="Inter,sans-serif">False / Misleading Content</text>
+          <rect x="68" y="42" width="12" height="3" rx="1.5" fill="#3b82f6"/>
+          <text x="84" y="47" font-size="10" fill="#374151" font-family="Inter,sans-serif">Corrections / Fact-Checks</text>
+          <line x1="168" y1="68" x2="168" y2="175" stroke="#ef4444" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+          <text x="172" y="112" font-size="9" fill="#ef4444" font-family="Inter,sans-serif">~6x faster</text>
+          <text x="172" y="122" font-size="9" fill="#ef4444" font-family="Inter,sans-serif">at 6 hours</text>
+        </svg>
+        <p class="chart-source">Adapted from Vosoughi, Roy &amp; Aral, "The Spread of True and False News Online," <em>Science</em>, 2018. False news is 70% more likely to be reshared and reaches 1,500 people roughly 6x faster than accurate information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSPECTIVE 5: CT / CLASSROOM ===== -->
+<section class="section" id="ct-classroom" style="background: var(--bg); padding-top: 1rem;">
+  <div class="container">
+    <div class="perspective-card">
+      <span class="perspective-tag tag-ct">Perspective 5 — Connecticut &amp; Classroom Reality</span>
+      <h3>This Isn't Abstract — It's Happening in Our Classrooms</h3>
+
+      <p>
+        The research above isn't just theoretical. In South Windsor, across Connecticut,
+        and at UConn, the patterns are visible in daily classroom life.
+        See the full local breakdown on the <a href="local-impact.html">CT Impact page</a>.
+        A summary of the key local dynamics is below.
+      </p>
+
+      <div class="grid-2" style="margin: 1.5rem 0;">
+        <div class="evidence-box">
+          <h4>At South Windsor High School</h4>
+          <p>
+            Students are using AI tools — most commonly ChatGPT — for homework, essay
+            drafting, studying, and even extra-curricular projects. Many do not pause to
+            verify the information they receive. Source-checking habits are inconsistent,
+            and the practice of submitting AI-generated content with minimal review is
+            widespread enough to have prompted school-level policy conversations.
+          </p>
+        </div>
+        <div class="evidence-box amber">
+          <h4>Across Connecticut</h4>
+          <p>
+            A 2026 CT Insider investigation reported that school districts across Connecticut
+            are grappling with how to respond to AI in classrooms — balancing the
+            legitimate pedagogical uses of AI with the documented risks of over-dependence.
+            Some districts have banned AI outright; others are building AI literacy into
+            their curriculum (Sokoloff et al., 2026).
+          </p>
+        </div>
+      </div>
+
+      <figure class="img-figure" style="margin: 1.5rem 0;">
+        <img
+          src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=70"
+          alt="High school classroom with students at desks, teacher at the front of the room"
+          loading="lazy"
+          style="border-radius: 12px; width: 100%;"
+        />
+        <figcaption>
+          Connecticut classrooms are navigating this in real time. Some districts have restricted AI outright.
+          Others are building AI literacy into the curriculum. The debate is active and unresolved.
+        </figcaption>
+      </figure>
+
+      <div class="insight-grid">
+        <div class="insight-chip ct-chip">
+          <strong>Verification Is Declining</strong>
+          Connecticut educators report that source-checking habits are weakening as AI use increases among students.
+        </div>
+        <div class="insight-chip ct-chip">
+          <strong>High Schoolers Most Uncritical</strong>
+          High school students are more likely than college students to accept AI output at face value, with less background knowledge to evaluate it against (Wilson, 2026).
+        </div>
+        <div class="insight-chip ct-chip">
+          <strong>Convenience vs. Learning</strong>
+          AI is being used for convenience as often as for genuine learning. Those are two different uses with very different outcomes.
+        </div>
+        <div class="insight-chip ct-chip">
+          <strong>CT Districts Are Responding</strong>
+          Some Connecticut districts are piloting AI literacy programs. Others have restricted AI use outright. The debate is active and unresolved.
+        </div>
+        <div class="insight-chip ct-chip">
+          <strong>UConn Sees the Pattern</strong>
+          UConn educators observe increased answer-orientation and decreased tolerance for sitting with uncertainty in their students.
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem;">
+        <a href="local-impact.html" class="btn btn-ghost btn-sm">Read the Full CT Impact Analysis →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING EVIDENCE ===== -->
+<section class="section" style="background: var(--white);">
+  <div class="container" style="max-width: 720px;">
+    <div class="section-divider left"></div>
+    <h2>What the Research Converges On</h2>
+    <p>
+      These five perspectives are distinct, but they point in the same direction:
+      the way AI is <em>used</em> determines whether it supports or substitutes for
+      human thinking. That distinction is not automatic. It requires conscious
+      habits, institutional guidance, and personal discipline.
+    </p>
+    <p>
+      None of this research says: stop using AI. It says: be aware of what
+      happens inside you when you reach for it reflexively, what you are not
+      doing when AI does it for you, and what you owe yourself in terms
+      of staying in control of your own thinking.
+    </p>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem;">
+      <a href="interview.html" class="btn btn-primary">Hear from a UConn Educator</a>
+      <a href="responsible-ai.html" class="btn btn-ghost">Get the Student Checklist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>The Cost of Convenience</h3>
+        <p>A multimedia thesis project examining the impact of AI overreliance on critical thinking in South Windsor and across Connecticut schools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="local-impact.html">CT Impact</a></li>
+          <li><a href="interview.html">Interview</a></li>
+          <li><a href="responsible-ai.html">Use AI Wisely</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="works-cited.html">Works Cited</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>South Windsor High School<br>Multimedia Thesis<br>Checkpoint 2 — Spring 2026</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="current-year">2026</span> The Cost of Convenience. South Windsor High School Multimedia Thesis.</p>
+      <p class="footer-mission">AI should expand human thinking, not replace it.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

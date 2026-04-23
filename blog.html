@@ -1,0 +1,2571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | The Cost of Convenience</title>
+  <meta name="description" content="An interactive scenario game: three student situations, three decisions each, two possible outcomes." />
+  <style>
+/* ============================================================
+   THE COST OF CONVENIENCE — Main Stylesheet
+   South Windsor High School Multimedia Thesis, Checkpoint 2
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap');
+
+/* === CUSTOM PROPERTIES === */
+:root {
+  --navy:         #0f172a;
+  --slate:        #1e293b;
+  --blue:         #3b82f6;
+  --blue-dark:    #1d4ed8;
+  --blue-light:   #dbeafe;
+  --amber:        #f59e0b;
+  --amber-light:  #fef3c7;
+  --red:          #ef4444;
+  --red-light:    #fee2e2;
+  --green:        #10b981;
+  --green-light:  #d1fae5;
+  --teal:         #0d9488;
+  --purple:       #8b5cf6;
+  --purple-light: #ede9fe;
+  --bg:           #f8fafc;
+  --white:        #ffffff;
+  --text:         #334155;
+  --text-muted:   #64748b;
+  --text-light:   #94a3b8;
+  --border:       #e2e8f0;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.08);
+  --shadow:       0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-lg:    0 10px 30px rgba(0,0,0,0.1), 0 4px 8px rgba(0,0,0,0.06);
+  --shadow-xl:    0 20px 50px rgba(0,0,0,0.15);
+  --radius:       12px;
+  --radius-lg:    20px;
+  --max-width:    1100px;
+  --nav-height:   70px;
+  --transition:   0.2s ease;
+}
+
+/* === RESET === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--blue); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--blue-dark); }
+ul { list-style: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4, h5 {
+  font-family: 'Poppins', sans-serif;
+  color: var(--navy);
+  line-height: 1.3;
+  font-weight: 700;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: clamp(1.15rem, 2.5vw, 1.5rem); }
+h4 { font-size: 1.05rem; }
+p { margin-bottom: 1rem; }
+p:last-child { margin-bottom: 0; }
+.lead {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+.small { font-size: 0.875rem; }
+.muted { color: var(--text-muted); }
+strong { font-weight: 600; color: var(--navy); }
+
+/* === LAYOUT === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.section { padding: 5rem 0; }
+.section-sm { padding: 3rem 0; }
+.section-header {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.section-header p {
+  max-width: 620px;
+  margin: 0.75rem auto 0;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+.section-divider {
+  height: 4px;
+  width: 56px;
+  background: var(--blue);
+  border-radius: 2px;
+  margin: 0 auto 1.25rem;
+}
+.section-divider.left { margin: 0 0 1.25rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+.text-center { text-align: center; }
+.divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+/* === NAVIGATION === */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: box-shadow 0.3s;
+}
+.nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.35); }
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-height);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.nav-logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--blue); }
+.nav-links {
+  display: flex;
+  gap: 0.15rem;
+  align-items: center;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.nav-links a:hover { color: #fff; background: rgba(59,130,246,0.15); }
+.nav-links a.active { color: var(--blue); background: rgba(59,130,246,0.12); }
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 6px;
+}
+.nav-toggle:hover { background: rgba(255,255,255,0.08); }
+.nav-toggle svg { width: 22px; height: 22px; display: block; }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: var(--nav-height);
+  left: 0; right: 0;
+  background: var(--slate);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  z-index: 999;
+  padding: 1rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a {
+  display: block;
+  color: rgba(255,255,255,0.75);
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+}
+.mobile-menu a:hover { background: rgba(59,130,246,0.15); color: #fff; }
+.mobile-menu a.active { color: var(--blue); background: rgba(59,130,246,0.1); }
+
+/* === HERO (Homepage) === */
+.hero {
+  background: linear-gradient(135deg, #060d1a 0%, #0f2240 45%, #0f172a 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: calc(var(--nav-height) + 3rem) 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(59,130,246,0.08) 0%, transparent 60%),
+                    radial-gradient(circle at 80% 20%, rgba(139,92,246,0.06) 0%, transparent 50%);
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, var(--bg), transparent);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(59,130,246,0.12);
+  border: 1px solid rgba(59,130,246,0.25);
+  color: #93c5fd;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.75rem;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+.hero h1 {
+  color: #fff;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  line-height: 1.15;
+}
+.hero h1 em {
+  color: var(--blue);
+  font-style: normal;
+  background: linear-gradient(135deg, #60a5fa, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255,255,255,0.65);
+  max-width: 580px;
+  margin-bottom: 2rem;
+  line-height: 1.75;
+}
+.hero-intro {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 560px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.hero-quote-block {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 1.25rem 1.5rem;
+  max-width: 580px;
+  margin-bottom: 2.5rem;
+}
+.hero-quote-block p {
+  color: rgba(255,255,255,0.8);
+  font-style: italic;
+  font-family: 'Lora', serif;
+  font-size: 0.975rem;
+  line-height: 1.7;
+  margin: 0;
+}
+.hero-quote-block cite {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.775rem;
+  color: rgba(255,255,255,0.4);
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+}
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover {
+  background: var(--blue-dark);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(59,130,246,0.4);
+}
+.btn-outline { background: transparent; color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.25); }
+.btn-outline:hover { background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.5); }
+.btn-ghost { background: transparent; color: var(--blue); border-color: var(--blue); }
+.btn-ghost:hover { background: var(--blue); color: #fff; transform: translateY(-1px); }
+.btn-sm { padding: 0.5rem 1.25rem; font-size: 0.825rem; }
+
+/* === PAGE HERO (inner pages) === */
+.page-hero {
+  background: linear-gradient(135deg, #060d1a 0%, #0f2240 60%, #0f172a 100%);
+  padding: calc(var(--nav-height) + 3.5rem) 0 3.5rem;
+}
+.page-hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.page-hero .eyebrow {
+  display: inline-block;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  opacity: 0.9;
+}
+.page-hero h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+.page-hero .page-hero-desc {
+  color: rgba(255,255,255,0.62);
+  font-size: 1.05rem;
+  max-width: 580px;
+  line-height: 1.75;
+}
+
+/* === CARDS === */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.card-icon {
+  width: 46px; height: 46px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.card h3 { font-size: 1.05rem; margin-bottom: 0.5rem; }
+.card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+.card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.card-link:hover { color: inherit; }
+.card-link .card { cursor: pointer; }
+.card-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin-top: 1rem;
+}
+.card-arrow svg { width: 14px; height: 14px; }
+
+/* === PULL QUOTE === */
+.pull-quote {
+  background: var(--amber-light);
+  border-left: 4px solid var(--amber);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 2rem 2rem 2rem 2.5rem;
+  margin: 2.5rem 0;
+}
+.pull-quote p {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: var(--navy);
+  font-style: italic;
+  line-height: 1.7;
+  margin: 0;
+}
+.pull-quote cite {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-style: normal;
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+/* === EVIDENCE BOX === */
+.evidence-box {
+  background: var(--blue-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border-left: 4px solid var(--blue);
+  margin: 1.5rem 0;
+}
+.evidence-box.amber {
+  background: var(--amber-light);
+  border-left-color: var(--amber);
+}
+.evidence-box.red {
+  background: var(--red-light);
+  border-left-color: var(--red);
+}
+.evidence-box.green {
+  background: var(--green-light);
+  border-left-color: var(--green);
+}
+.evidence-box h4 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blue-dark);
+  margin-bottom: 0.5rem;
+}
+.evidence-box.amber h4 { color: #92400e; }
+.evidence-box.red h4 { color: #991b1b; }
+.evidence-box.green h4 { color: #065f46; }
+.evidence-box p { color: var(--text); font-size: 0.95rem; margin: 0; }
+
+/* === CHART PLACEHOLDER === */
+.chart-placeholder {
+  background: var(--white);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  position: relative;
+}
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100px;
+  margin-bottom: 1.5rem;
+}
+.chart-bar {
+  width: 28px;
+  background: linear-gradient(to top, var(--blue), #60a5fa);
+  border-radius: 4px 4px 0 0;
+  opacity: 0.3;
+}
+.chart-baseline {
+  height: 2px;
+  background: var(--border);
+  margin-bottom: 1.25rem;
+}
+.chart-placeholder h4 {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.chart-placeholder p {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  max-width: 320px;
+  margin: 0 auto;
+}
+.chart-label {
+  display: inline-block;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  margin-top: 1rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Brain placeholder */
+.brain-placeholder {
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border: 2px dashed #c4b5fd;
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.brain-icon {
+  font-size: 4rem;
+  opacity: 0.35;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+.brain-placeholder h4 { color: #5b21b6; font-size: 0.95rem; margin-bottom: 0.5rem; }
+.brain-placeholder p { color: #7c3aed; font-size: 0.85rem; max-width: 300px; margin: 0 auto; opacity: 0.8; }
+
+/* === PERSPECTIVE SECTIONS (Research page) === */
+.perspective-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2.25rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.perspective-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+.tag-neuro    { background: #ede9fe; color: #5b21b6; }
+.tag-society  { background: #d1fae5; color: #065f46; }
+.tag-meta     { background: #fef3c7; color: #92400e; }
+.tag-info     { background: #fee2e2; color: #991b1b; }
+.tag-ct       { background: #dbeafe; color: #1e40af; }
+
+.perspective-card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; }
+.perspective-card p { color: var(--text); font-size: 0.93rem; line-height: 1.75; margin-bottom: 0.75rem; }
+.key-points { margin-top: 1rem; }
+.key-points li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.4rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+}
+.key-points li:last-child { border-bottom: none; }
+.key-points li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* === LABELS === */
+.label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+.label-blue   { background: var(--blue-light); color: var(--blue-dark); }
+.label-amber  { background: var(--amber-light); color: #92400e; }
+.label-red    { background: var(--red-light); color: #991b1b; }
+.label-green  { background: var(--green-light); color: #065f46; }
+.label-purple { background: var(--purple-light); color: #5b21b6; }
+
+/* === STAT HIGHLIGHT === */
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+.stat-tile {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.stat-tile .stat-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  display: block;
+}
+.stat-tile .stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* === COMPARISON GRID (Good vs Bad AI use) === */
+.comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.compare-col {
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+.compare-col.good {
+  background: var(--green-light);
+  border: 1px solid #6ee7b7;
+}
+.compare-col.bad {
+  background: var(--red-light);
+  border: 1px solid #fca5a5;
+}
+.compare-col h3 { font-size: 1.05rem; margin-bottom: 1.25rem; }
+.compare-col.good h3 { color: #065f46; }
+.compare-col.bad h3 { color: #991b1b; }
+.compare-col ul li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.compare-col ul li:last-child { border-bottom: none; }
+.compare-col.good ul li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+.compare-col.bad ul li::before { content: '✗'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+
+/* === CHECKLIST === */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-icon {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-weight: 700;
+}
+.check-icon.amber { background: var(--amber); }
+.check-icon.green { background: var(--green); }
+
+/* === BLOG === */
+.blog-card-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  transition: all var(--transition);
+}
+.blog-card-wrap:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.blog-card-img {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 3.5rem;
+}
+.blog-card-img.warn-bg { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); }
+.blog-card-img.good-bg { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); }
+.blog-card-img.info-bg { background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%); }
+.blog-category-tag {
+  position: absolute;
+  top: 1rem; left: 1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+}
+.blog-category-tag.warn-tag { background: var(--red); }
+.blog-category-tag.good-tag { background: var(--green); }
+.blog-category-tag.info-tag { background: var(--purple); }
+.blog-card-body { padding: 1.75rem; }
+.blog-card-body h3 { font-size: 1.1rem; margin-bottom: 0.5rem; line-height: 1.35; }
+.blog-card-body .teaser { color: var(--text-muted); font-size: 0.9rem; line-height: 1.65; }
+.blog-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+  margin-top: 1rem;
+}
+
+/* Full blog post */
+.blog-post {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-top: 2.5rem;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+.blog-post + .blog-post { /* spacing already from margin-top */ }
+.post-header { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+.post-meta .date { font-size: 0.82rem; color: var(--text-muted); }
+.blog-post h2 { font-size: 1.6rem; line-height: 1.25; }
+.scenario-box {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--border);
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+.scenario-box strong { color: var(--navy); font-style: normal; }
+.blog-post p { color: var(--text); font-size: 0.96rem; line-height: 1.82; margin-bottom: 1rem; }
+.blog-post h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--navy); }
+.post-takeaway {
+  background: var(--navy);
+  color: rgba(255,255,255,0.85);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-top: 1.75rem;
+}
+.post-takeaway h4 {
+  color: var(--blue);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.5rem;
+  font-family: 'Inter', sans-serif;
+}
+.post-takeaway p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin: 0; }
+
+/* === INTERVIEW PAGE === */
+.quote-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+}
+.quote-card .big-quote-mark {
+  font-family: 'Lora', serif;
+  font-size: 6rem;
+  color: var(--amber);
+  line-height: 0.5;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+  display: block;
+}
+.quote-card .quote-text {
+  font-family: 'Lora', serif;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--navy);
+  font-style: italic;
+  line-height: 1.72;
+}
+.quote-card .quote-attr {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.attr-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+.attr-info .name { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+.attr-info .title { font-size: 0.83rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* Insight tiles */
+.insight-tile {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.insight-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.insight-tile h4 { font-size: 0.97rem; margin-bottom: 0.4rem; }
+.insight-tile p { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+
+/* === MISSION BANNER === */
+.mission-banner {
+  background: var(--navy);
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+.mission-eyebrow {
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+.mission-banner h2 {
+  color: #fff;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  max-width: 650px;
+  margin: 0 auto 1rem;
+  line-height: 1.3;
+}
+.mission-banner p {
+  color: rgba(255,255,255,0.55);
+  max-width: 500px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* === WORKS CITED === */
+.citation-list { list-style: none; }
+.citation-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.citation-item:last-child { border-bottom: none; }
+.citation-item p {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--text);
+  margin: 0;
+  text-indent: -1.5em;
+  padding-left: 1.5em;
+}
+.citation-number {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.citation-note {
+  background: var(--amber-light);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 6px 6px 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #92400e;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* === FOOTER === */
+footer {
+  background: #060d1a;
+  color: rgba(255,255,255,0.45);
+  padding: 3.5rem 0 2rem;
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+.footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 280px; }
+.footer-col h4 {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1rem;
+  font-family: 'Inter', sans-serif;
+}
+.footer-col ul li { margin-bottom: 0.45rem; }
+.footer-col ul li a {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.4);
+  transition: color var(--transition);
+}
+.footer-col ul li a:hover { color: rgba(255,255,255,0.8); }
+.footer-col p { font-size: 0.84rem; line-height: 1.7; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.75rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.footer-bottom p { font-size: 0.8rem; }
+.footer-bottom .footer-mission { color: rgba(255,255,255,0.25); font-style: italic; }
+
+/* === IMAGE FIGURES === */
+.img-figure {
+  margin: 1.75rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.img-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.img-figure figcaption {
+  padding: 0.7rem 1.1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.img-figure figcaption strong { color: var(--text); }
+
+/* Equal-height paired chart images */
+.img-figure.chart-pair img {
+  height: 320px;
+  object-fit: contain;
+  background: #fafafa;
+}
+
+/* === INSIGHT GRID (replaces arrow bullet lists) === */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+}
+.insight-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.insight-chip strong {
+  color: var(--navy);
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+  font-family: 'Inter', sans-serif;
+}
+.insight-chip.neuro-chip  { border-left: 3px solid #8b5cf6; }
+.insight-chip.meta-chip   { border-left: 3px solid var(--amber); }
+.insight-chip.ct-chip     { border-left: 3px solid var(--blue); }
+.insight-chip.society-chip { border-left: 3px solid var(--green); }
+
+/* === MISINFO SVG CHART === */
+.misinfo-chart-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1rem;
+  margin-top: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+.misinfo-chart-wrap h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  color: var(--navy);
+}
+.misinfo-chart-wrap .chart-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+.misinfo-chart-wrap svg { display: block; width: 100%; height: auto; }
+.misinfo-chart-wrap .chart-source {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+/* === FADE-IN ANIMATION === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Stagger children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.stagger-children.visible > *:nth-child(1) { transition-delay: 0s; }
+.stagger-children.visible > *:nth-child(2) { transition-delay: 0.07s; }
+.stagger-children.visible > *:nth-child(3) { transition-delay: 0.14s; }
+.stagger-children.visible > *:nth-child(4) { transition-delay: 0.21s; }
+.stagger-children.visible > *:nth-child(5) { transition-delay: 0.28s; }
+.stagger-children.visible > *:nth-child(6) { transition-delay: 0.35s; }
+.stagger-children.visible > * { opacity: 1; transform: translateY(0); }
+
+/* === UTILITY SPACING === */
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.mb-3 { margin-bottom: 1.5rem; }
+.mb-4 { margin-bottom: 2rem; }
+.mb-5 { margin-bottom: 3rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mt-4 { margin-top: 2rem; }
+.pt-0 { padding-top: 0 !important; }
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .comparison-grid { grid-template-columns: 1fr; }
+  .hero { padding-top: calc(var(--nav-height) + 2rem); min-height: auto; padding-bottom: 3rem; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { text-align: center; justify-content: center; }
+  .section { padding: 3.5rem 0; }
+  .blog-post { padding: 1.75rem; }
+  .quote-card { padding: 1.75rem; }
+  .pull-quote { padding: 1.5rem 1.5rem 1.5rem 1.75rem; }
+}
+@media (max-width: 480px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+  </style>
+  <style>
+    /* ============================================================
+       GAME SHELL
+    ============================================================ */
+    .game-wrap {
+      background: #0f172a;
+      padding: 4rem 0 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Animated background grid lines */
+    .game-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .game-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       SCREENS
+    ============================================================ */
+    .game-screen { display: none; }
+    .game-screen.active {
+      display: block;
+      animation: screenIn 0.42s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(22px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ============================================================
+       MENU SCREEN
+    ============================================================ */
+    .game-intro {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .game-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: #93c5fd;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    .game-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .game-intro h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.85rem;
+      line-height: 1.2;
+    }
+    .game-intro p {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+    .how-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .how-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .how-num {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: #3b82f6;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.68rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Path cards */
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.25rem;
+    }
+    .path-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 2rem 1.75rem 1.75rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: cardIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    .path-card:nth-child(1) { animation-delay: 0.05s; }
+    .path-card:nth-child(2) { animation-delay: 0.12s; }
+    .path-card:nth-child(3) { animation-delay: 0.19s; }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .path-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 20px 20px 0 0;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .path-card:hover::before { opacity: 1; }
+    .path-card.path-1::before { background: linear-gradient(90deg,#ef4444,#f97316); }
+    .path-card.path-2::before { background: linear-gradient(90deg,#10b981,#06b6d4); }
+    .path-card.path-3::before { background: linear-gradient(90deg,#8b5cf6,#ec4899); }
+    .path-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.22);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .path-card.completed {
+      border-color: rgba(16,185,129,0.4);
+      background: rgba(16,185,129,0.05);
+    }
+    .completed-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: #10b981;
+      color: #fff;
+      font-size: 0.6rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+    .path-emoji { font-size: 2.5rem; margin-bottom: 1rem; }
+    .path-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    .tag-misuse     { background: rgba(239,68,68,0.15);  color: #fca5a5; }
+    .tag-responsible{ background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-misinfo    { background: rgba(139,92,246,0.15); color: #c4b5fd; }
+    .path-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.55rem;
+      line-height: 1.35;
+    }
+    .path-card p {
+      font-size: 0.855rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      margin: 0 0 1.1rem;
+    }
+    .path-cta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #60a5fa;
+      font-family: 'Poppins', sans-serif;
+      transition: color 0.2s;
+    }
+    .path-card:hover .path-cta { color: #93c5fd; }
+
+    /* ============================================================
+       TURN SCREEN
+    ============================================================ */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+      margin-bottom: 1.75rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: rgba(255,255,255,0.7); }
+
+    /* Header card: path | dots | orbs */
+    .turn-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .turn-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .turn-path-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+    .turn-dots {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .turn-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      transition: all 0.35s ease;
+    }
+    .turn-dot.active {
+      background: #3b82f6;
+      box-shadow: 0 0 8px rgba(59,130,246,0.7);
+      transform: scale(1.25);
+    }
+    .turn-dot.done { background: #10b981; }
+
+    /* Score orbs */
+    .turn-right { display: flex; align-items: center; gap: 0.6rem; }
+    .orbs-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      font-family: 'Poppins', sans-serif;
+    }
+    .score-orbs { display: flex; gap: 0.35rem; }
+    .score-orb {
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    .score-orb.filled {
+      border-color: transparent;
+      animation: orbPop 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    @keyframes orbPop {
+      0%   { transform: scale(0); }
+      60%  { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .orb-misuse.filled    { background: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.6); }
+    .orb-responsible.filled { background: #10b981; box-shadow: 0 0 10px rgba(16,185,129,0.6); }
+    .orb-misinfo.filled   { background: #8b5cf6; box-shadow: 0 0 10px rgba(139,92,246,0.6); }
+
+    /* Situation card */
+    .situation-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .situation-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 0.7rem;
+    }
+    .situation-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      color: #fff;
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+    }
+    .situation-text {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin: 0;
+      min-height: 4.5em;
+    }
+    .tw-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: rgba(255,255,255,0.6);
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+    @keyframes cursorBlink { 50% { opacity: 0; } }
+
+    /* Choices */
+    .choices-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .choices-pulse {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #3b82f6;
+      animation: blink 1.4s ease-in-out infinite;
+    }
+    .choices-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+    }
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 580px) { .choice-grid { grid-template-columns: 1fr; } }
+
+    .choice-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1.4rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.65;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .choice-btn:hover:not(:disabled) {
+      border-color: rgba(59,130,246,0.6);
+      background: rgba(59,130,246,0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      color: #fff;
+    }
+    .choice-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+    .choice-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.65rem;
+      transition: all 0.2s;
+    }
+    .choice-btn:hover:not(:disabled) .choice-letter {
+      background: rgba(59,130,246,0.3);
+      color: #93c5fd;
+    }
+    /* Chosen states */
+    .choice-btn.chosen-wise {
+      border-color: #10b981 !important;
+      background: rgba(16,185,129,0.12) !important;
+      animation: wiseFlash 0.5s ease;
+    }
+    .choice-btn.chosen-unwise {
+      border-color: #f59e0b !important;
+      background: rgba(245,158,11,0.1) !important;
+      animation: unwise 0.45s ease;
+    }
+    @keyframes wiseFlash {
+      0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+      50%  { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+    @keyframes unwise {
+      0%,100% { transform: translateX(0); }
+      20%     { transform: translateX(-5px); }
+      60%     { transform: translateX(5px); }
+    }
+    /* Ripple */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.6s linear;
+      background: rgba(59,130,246,0.2);
+      pointer-events: none;
+    }
+    @keyframes rippleAnim { to { transform: scale(4.5); opacity: 0; } }
+
+    /* ============================================================
+       RESULT SCREEN
+    ============================================================ */
+    .result-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 2.25rem 2.5rem;
+      margin-bottom: 1.75rem;
+      animation: screenIn 0.38s ease both;
+    }
+    .verdict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+      animation: verdictDrop 0.45s cubic-bezier(0.175,0.885,0.32,1.275) both;
+    }
+    @keyframes verdictDrop {
+      from { opacity:0; transform: scale(0.7) translateY(-8px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+    .verdict-wise    { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
+    .verdict-unwise  { background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+    .result-choice-echo {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.45);
+      font-style: italic;
+      padding-left: 1rem;
+      border-left: 2px solid rgba(255,255,255,0.15);
+      margin-bottom: 1.25rem;
+      line-height: 1.65;
+    }
+    .result-text {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin: 0;
+    }
+    .result-score-bar {
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .score-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .score-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .score-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.35);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       OUTCOME SCREEN
+    ============================================================ */
+    .outcome-card {
+      border-radius: 22px;
+      padding: 3rem 2.5rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: outcomeDrop 0.55s cubic-bezier(0.22,1,0.36,1) both;
+      position: relative;
+      overflow: hidden;
+    }
+    @keyframes outcomeDrop {
+      from { opacity:0; transform: scale(0.87) translateY(28px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+    .outcome-positive {
+      background: linear-gradient(135deg, rgba(16,185,129,0.15) 0%, rgba(6,182,212,0.08) 100%);
+      border: 1.5px solid rgba(16,185,129,0.35);
+    }
+    .outcome-negative {
+      background: linear-gradient(135deg, rgba(245,158,11,0.12) 0%, rgba(239,68,68,0.06) 100%);
+      border: 1.5px solid rgba(245,158,11,0.3);
+    }
+    .outcome-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; left: 50%;
+      transform: translateX(-50%);
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+    .outcome-positive::before { background: rgba(16,185,129,0.2); }
+    .outcome-negative::before { background: rgba(245,158,11,0.15); }
+    .outcome-icon { font-size: 3.5rem; margin-bottom: 0.75rem; }
+    /* Stars */
+    .stars-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+    .star {
+      font-size: 2rem;
+      opacity: 0;
+      transform: scale(0) rotate(-40deg);
+      transition: all 0.45s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    .star.lit  { opacity: 1; transform: scale(1) rotate(0deg); }
+    .star.dim  { opacity: 0.2; transform: scale(0.85) rotate(0deg); transition-timing-function: ease; }
+    .outcome-card h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+    .outcome-card p {
+      color: rgba(255,255,255,0.72);
+      font-size: 0.98rem;
+      line-height: 1.82;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .outcome-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.4);
+    }
+    .outcome-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .game-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #3b82f6;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.9rem 1.85rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.22s;
+      text-decoration: none;
+    }
+    .game-btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59,130,246,0.35);
+      color: #fff;
+    }
+    .game-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 0.9rem 1.85rem;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.22s;
+      text-decoration: none;
+    }
+    .game-btn-ghost:hover {
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.9);
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Cost of <span>Convenience</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="local-impact.html">CT Impact</a></li>
+      <li><a href="interview.html">Interview</a></li>
+      <li><a href="responsible-ai.html">Use AI Wisely</a></li>
+      <li><a href="blog.html" class="active">Blog</a></li>
+      <li><a href="works-cited.html">Works Cited</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="research.html">Research</a>
+  <a href="local-impact.html">CT Impact</a>
+  <a href="interview.html">Interview</a>
+  <a href="responsible-ai.html">Use AI Wisely</a>
+  <a href="blog.html" class="active">Blog</a>
+  <a href="works-cited.html">Works Cited</a>
+</div>
+
+<!-- ===== PAGE HERO ===== -->
+<header class="page-hero">
+  <div class="page-hero-inner">
+    <span class="eyebrow">Interactive Scenarios</span>
+    <h1>Blog</h1>
+    <p class="page-hero-desc">
+      Three student situations. Three decisions each. One outcome at the end.
+      The choices are small. The consequences are not.
+    </p>
+  </div>
+</header>
+
+<!-- ===== GAME ===== -->
+<div class="game-wrap">
+  <div class="game-container">
+
+    <!-- ── SCREEN: MENU ── -->
+    <div id="screen-menu" class="game-screen active">
+      <div class="game-intro">
+        <div class="game-eyebrow">Interactive Decision Game</div>
+        <h2>Choose Your Scenario</h2>
+        <p>Each path drops you into a real student situation. Make three decisions. See where they lead. Then try a different path.</p>
+        <div class="how-row">
+          <div class="how-chip"><span class="how-num">1</span> Pick a scenario</div>
+          <div class="how-chip"><span class="how-num">2</span> Make three decisions</div>
+          <div class="how-chip"><span class="how-num">3</span> Earn your outcome</div>
+        </div>
+      </div>
+
+      <div class="path-grid">
+        <div class="path-card path-1" id="card-0" onclick="startPath(0)">
+          <div class="path-emoji">📄</div>
+          <div class="path-tag tag-misuse">AI Misuse</div>
+          <h3>The Grade or the Knowledge</h3>
+          <p>Jordan has an essay due at 8am. It is 11pm. The book is half-read. ChatGPT is one tab away.</p>
+          <div class="path-cta">Play this scenario →</div>
+        </div>
+        <div class="path-card path-2" id="card-1" onclick="startPath(1)">
+          <div class="path-emoji">🤝</div>
+          <div class="path-tag tag-responsible">Responsible Use</div>
+          <h3>Thinking With, Not Through</h3>
+          <p>Priya has a 10-page research paper, a broad topic, and no idea where to start. She opens ChatGPT.</p>
+          <div class="path-cta">Play this scenario →</div>
+        </div>
+        <div class="path-card path-3" id="card-2" onclick="startPath(2)">
+          <div class="path-emoji">🕵️</div>
+          <div class="path-tag tag-misinfo">Misinformation</div>
+          <h3>The Screenshot</h3>
+          <p>Emma finds a CNN screenshot with 4,100 shares. The headline is exactly what her paper needs.</p>
+          <div class="path-cta">Play this scenario →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: TURN ── -->
+    <div id="screen-turn" class="game-screen">
+      <button class="back-link" onclick="goToMenu()">← Back to scenarios</button>
+
+      <div class="turn-header">
+        <div class="turn-left">
+          <span class="turn-path-label" id="turn-path-label"></span>
+          <div class="turn-dots">
+            <div class="turn-dot" data-dot="0"></div>
+            <div class="turn-dot" data-dot="1"></div>
+            <div class="turn-dot" data-dot="2"></div>
+          </div>
+        </div>
+        <div class="turn-right">
+          <span class="orbs-label">Score</span>
+          <div class="score-orbs">
+            <div class="score-orb" id="orb-0"></div>
+            <div class="score-orb" id="orb-1"></div>
+            <div class="score-orb" id="orb-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="situation-card">
+        <div class="situation-eyebrow">The Situation</div>
+        <h3 id="turn-title"></h3>
+        <p class="situation-text"><span id="tw-text"></span><span class="tw-cursor" id="tw-cursor"></span></p>
+      </div>
+
+      <div class="choices-header">
+        <div class="choices-pulse"></div>
+        <span class="choices-label">Make Your Move</span>
+      </div>
+      <div class="choice-grid">
+        <button class="choice-btn" id="btn-a" onclick="makeChoice(0, event)">
+          <div class="choice-letter">A</div>
+          <div id="choice-a-text"></div>
+        </button>
+        <button class="choice-btn" id="btn-b" onclick="makeChoice(1, event)">
+          <div class="choice-letter">B</div>
+          <div id="choice-b-text"></div>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── SCREEN: RESULT ── -->
+    <div id="screen-result" class="game-screen">
+      <div class="result-card">
+        <div id="verdict-badge"></div>
+        <p class="result-choice-echo" id="result-choice-echo"></p>
+        <p class="result-text" id="result-text"></p>
+        <div class="result-score-bar">
+          <span class="score-label" id="result-score-label"></span>
+          <div class="score-track">
+            <div class="score-fill" id="result-score-fill"></div>
+          </div>
+        </div>
+      </div>
+      <button class="game-btn-primary" id="continue-btn" onclick="nextTurn()">
+        Continue →
+      </button>
+    </div>
+
+    <!-- ── SCREEN: OUTCOME ── -->
+    <div id="screen-outcome" class="game-screen">
+      <div class="outcome-card" id="outcome-card">
+        <div class="outcome-icon" id="outcome-icon"></div>
+        <div class="stars-row">
+          <span class="star" id="star-0">★</span>
+          <span class="star" id="star-1">★</span>
+          <span class="star" id="star-2">★</span>
+        </div>
+        <h2 id="outcome-title"></h2>
+        <p id="outcome-text"></p>
+        <div class="outcome-meta" id="outcome-meta"></div>
+      </div>
+      <div class="outcome-actions">
+        <button class="game-btn-primary" onclick="goToMenu()">Try Another Path</button>
+        <a href="responsible-ai.html" class="game-btn-ghost">Get the Checklist</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CONNECTING BANNER ===== -->
+<section class="mission-banner">
+  <div class="container">
+    <span class="mission-eyebrow">These are not hypotheticals</span>
+    <h2>Every scenario is based on documented patterns.</h2>
+    <p>Names and details are illustrative. The behaviors are real, widespread, and well-evidenced. See the research, then build the habits that push back.</p>
+    <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+      <a href="research.html" class="btn btn-outline">See the Research</a>
+      <a href="responsible-ai.html" class="btn btn-primary">Get the Checklist</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>The Cost of Convenience</h3>
+        <p>A multimedia thesis project examining the impact of AI overreliance on critical thinking in South Windsor and across Connecticut schools.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="local-impact.html">CT Impact</a></li>
+          <li><a href="interview.html">Interview</a></li>
+          <li><a href="responsible-ai.html">Use AI Wisely</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="works-cited.html">Works Cited</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <p>South Windsor High School<br>Multimedia Thesis<br>Checkpoint 2 — Spring 2026</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span class="current-year">2026</span> The Cost of Convenience. South Windsor High School Multimedia Thesis.</p>
+      <p class="footer-mission">AI should expand human thinking, not replace it.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+/* ================================================================
+   GAME DATA
+   3 paths x 3 turns x 2 choices
+   score >= 2 = positive outcome
+================================================================ */
+const paths = [
+
+  /* PATH 0 — AI Misuse */
+  {
+    id: 0,
+    label: "AI Misuse",
+    labelClass: "tag-misuse",
+    orbClass: "orb-misuse",
+    scoreColor: "#ef4444",
+    turns: [
+      {
+        title: "Sunday Night, Blank Document",
+        situation: "You are Jordan, a junior with an analytical essay on The Great Gatsby due at 8am. It is 11pm Sunday. You have read about half the novel. Your document is blank. You open ChatGPT.",
+        choices: [
+          {
+            text: "Paste a direct prompt into ChatGPT: \"Write a 1,000-word essay on the major themes of The Great Gatsby.\" Copy the result. Add your name.",
+            wise: false,
+            result: "ChatGPT delivers a polished five-paragraph essay in under a minute. You read it once. You paste your name at the top and submit it to Google Classroom."
+          },
+          {
+            text: "Write down what you actually remember from the novel in bullet points. Use ChatGPT only to clarify concepts you did not understand from your reading.",
+            wise: true,
+            result: "You produce six rough bullet points. ChatGPT explains the green light symbolism you had missed. You understand it well enough to build it into your own sentences. The draft is slower and messier. It is yours."
+          }
+        ]
+      },
+      {
+        title: "The 88 and What Comes Next",
+        situation: "Your essay is submitted. You got an 88. Your teacher wrote: \"Strong argument, good textual evidence.\" Now your English class has a graded Socratic seminar on the novel next Thursday.",
+        choices: [
+          {
+            text: "Skim the essay you submitted. You wrote it, more or less. The main points should come back to you.",
+            wise: false,
+            result: "You read through the essay. The arguments feel familiar. You close the tab and move on to other homework."
+          },
+          {
+            text: "Return to the novel. Find the passages the essay referenced and read them. Test whether you can explain the thesis out loud without looking at the paper.",
+            wise: true,
+            result: "You realize the essay's third paragraph made a claim you cannot back up from memory. You track down the passage in chapter five. Now you own the argument."
+          }
+        ]
+      },
+      {
+        title: "Your Turn to Speak",
+        situation: "The Socratic seminar has started. Your teacher asks the room: \"What does Fitzgerald suggest about the American Dream when Gatsby's wealth turns out to come from crime rather than honest work?\"",
+        choices: [
+          {
+            text: "Stay quiet. Wait for someone else to answer and take notes on what they say.",
+            wise: false,
+            result: "Another student answers. The class moves on. Your participation grade takes the hit."
+          },
+          {
+            text: "Raise your hand. Give the answer you worked out, even if it is not complete. Let the teacher push back.",
+            wise: true,
+            result: "You offer a partial answer. Your teacher challenges one part of it. You admit where you are uncertain. The exchange is short. It is real."
+          }
+        ]
+      }
+    ],
+    outcomes: {
+      positive: {
+        title: "You Earned Both",
+        text: "You walked into that seminar with something real to say. The grade reflects thinking you actually did. When your teacher asks you after class what you found most interesting about the novel, you have an actual answer. That moment, where the words come from you and not from a screen, is what the assignment was trying to build."
+      },
+      negative: {
+        title: "The Grade Stayed. The Understanding Did Not.",
+        text: "The seminar was uncomfortable. You have the 88 and you do not have the understanding the 88 was meant to represent. When your teacher called on you, the words in your memory were from an essay you read once but did not write. The answer did not come. The grade stays on the record. What you know stays at half a book."
+      }
+    }
+  },
+
+  /* PATH 1 — Responsible Use */
+  {
+    id: 1,
+    label: "Responsible Use",
+    labelClass: "tag-responsible",
+    orbClass: "orb-responsible",
+    scoreColor: "#10b981",
+    turns: [
+      {
+        title: "Ten Pages and No Direction",
+        situation: "You are Priya, a college junior with a 10-page research paper on U.S. climate policy due in twelve days. The topic is broad. Your notes are thin. You do not know which angle to take. You open ChatGPT.",
+        choices: [
+          {
+            text: "Type: \"Give me a full outline for a 10-page paper on U.S. climate policy.\" Copy the outline and start filling in sections.",
+            wise: false,
+            result: "You have a six-section outline in thirty seconds. The structure is logical. You start typing content into section one."
+          },
+          {
+            text: "Type: \"I need to write a paper on U.S. climate policy. What are some specific angles I could investigate?\" Read the suggestions and pick the one you are genuinely curious about.",
+            wise: true,
+            result: "ChatGPT offers eight angles. Three are interesting. One stops you: the gap between state-level climate action and federal inaction. You write it down. For the first time, you have a real direction."
+          }
+        ]
+      },
+      {
+        title: "Building the Argument",
+        situation: "You have a direction and two journal articles read. You need a thesis. The deadline is ten days away.",
+        choices: [
+          {
+            text: "Paste your notes into ChatGPT and ask it to write a thesis statement for you.",
+            wise: false,
+            result: "ChatGPT produces a clean, confident thesis. You adjust two words and drop it into the document."
+          },
+          {
+            text: "Draft a thesis yourself from your notes, no matter how rough, then paste it into ChatGPT and ask: \"What is the weakest part of this argument?\"",
+            wise: true,
+            result: "ChatGPT identifies a gap you had not addressed. You go back to your sources. One of your articles actually answers it. You revise your thesis. It is tighter now, and it is still yours."
+          }
+        ]
+      },
+      {
+        title: "The AI Has a Suggestion",
+        situation: "Your paper is almost done. ChatGPT suggested a structural change to your third section. The suggestion seems reasonable.",
+        choices: [
+          {
+            text: "Paste the AI's recommended revision directly into your paper. It reads well. Submit.",
+            wise: false,
+            result: "The section flows better. You submit the paper and wait for the grade."
+          },
+          {
+            text: "Read the suggestion carefully. Decide for yourself whether you agree with it. Revise in your own words only the parts you find valid.",
+            wise: true,
+            result: "You agree with half the suggestion and disagree with the other half. You revise only what you believe. The paper reflects your judgment."
+          }
+        ]
+      }
+    ],
+    outcomes: {
+      positive: {
+        title: "You Built Something You Can Defend",
+        text: "Your professor asks you to come to office hours to talk through one of your arguments. You can answer every question. The conversation goes somewhere you did not expect. You leave with three new ideas to explore. That is what a research paper is supposed to do: leave you knowing more than when you started, because you were the one doing the thinking."
+      },
+      negative: {
+        title: "Good Grade. Uncertain Ownership.",
+        text: "You get a good grade. Your professor asks in office hours which part of the state-federal tension you found most interesting. You pause. You name something from the paper. You are not sure whether that point is your view or the AI's. The paper was submitted. You are not sure it was learned."
+      }
+    }
+  },
+
+  /* PATH 2 — Misinformation */
+  {
+    id: 2,
+    label: "Misinformation",
+    labelClass: "tag-misinfo",
+    orbClass: "orb-misinfo",
+    scoreColor: "#8b5cf6",
+    turns: [
+      {
+        title: "The Perfect Screenshot",
+        situation: "You are Emma, a sophomore writing a civics paper on social media regulation. While searching for sources, you find a screenshot on Instagram that looks like a CNN article. The headline fits your paper exactly. The post has 4,100 shares and was published three hours ago.",
+        choices: [
+          {
+            text: "Screenshot it, write it down as \"CNN, 2026,\" and add it to your bibliography.",
+            wise: false,
+            result: "The citation is written. Your source list is almost complete. You move on to the next section."
+          },
+          {
+            text: "Search CNN's actual website for the article title before citing it.",
+            wise: true,
+            result: "The search returns nothing. The headline does not exist anywhere on CNN.com."
+          }
+        ]
+      },
+      {
+        title: "No Live Link",
+        situation: "You searched for the article and found nothing on CNN's website. A comment below the original Instagram post says the image was AI-generated. Six hours after the original post, a fact-checking account flagged it as fabricated.",
+        choices: [
+          {
+            text: "The headline seems accurate even without a live source. Keep it in your bibliography with a note that the link was unavailable.",
+            wise: false,
+            result: "You add the note and move forward. The screenshot stays in your sources."
+          },
+          {
+            text: "Remove the screenshot entirely and search for a verified article on the same topic from an outlet with a live, dated URL.",
+            wise: true,
+            result: "You find three verified articles. One is from a policy institute with a full citation and a working link. You use that instead."
+          }
+        ]
+      },
+      {
+        title: "One Source Short",
+        situation: "Your bibliography is one source short after removing the screenshot. Your paper is nearly done and the deadline is one hour away.",
+        choices: [
+          {
+            text: "Add the original screenshot back in alongside the verified sources. More citations looks more thorough.",
+            wise: false,
+            result: "Your bibliography has both the verified article and the unverifiable screenshot. You submit."
+          },
+          {
+            text: "Find one more verified source. Cite only what you can trace to a live, dated URL on a real publication's website.",
+            wise: true,
+            result: "You spend twenty minutes locating a Senate committee report on the same topic. It is a stronger source than the screenshot ever was."
+          }
+        ]
+      }
+    ],
+    outcomes: {
+      positive: {
+        title: "Every Source Holds Up",
+        text: "Your paper goes in with sources your teacher can actually verify. Every link works. When your teacher mentions during class that AI-generated fake news is a growing problem, you are the only student in the room who already tested that habit under pressure. The verification skill you built is worth more than the shortcut would have been."
+      },
+      negative: {
+        title: "The Screenshot Gets Flagged",
+        text: "Your teacher marks the CNN screenshot as unverifiable and deducts points. The harder cost is smaller: you learn the habit after you needed it rather than before. The next time you find something on social media that looks real and fits your paper perfectly, you will pause. That pause is what this assignment cost you, and it is worth keeping."
+      }
+    }
+  }
+
+];
+
+/* ================================================================
+   SOUND ENGINE — Web Audio API
+================================================================ */
+const AC = window.AudioContext || window.webkitAudioContext;
+let _ac = null;
+function ac() { if (!_ac) _ac = new AC(); return _ac; }
+
+function tone(freq, type, dur, vol, delay = 0) {
+  try {
+    const ctx = ac(), o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.type = type; o.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    g.gain.setValueAtTime(0, ctx.currentTime + delay);
+    g.gain.linearRampToValueAtTime(vol, ctx.currentTime + delay + 0.012);
+    g.gain.linearRampToValueAtTime(0, ctx.currentTime + delay + dur);
+    o.start(ctx.currentTime + delay);
+    o.stop(ctx.currentTime + delay + dur + 0.02);
+  } catch(e) {}
+}
+
+const SFX = {
+  click()     { tone(540, 'sine', 0.07, 0.15); tone(800, 'sine', 0.05, 0.07, 0.04); },
+  hover()     { tone(680, 'sine', 0.04, 0.06); },
+  typeChar()  { tone(900 + Math.random()*200, 'square', 0.025, 0.025); },
+  transition(){ tone(300, 'sine', 0.12, 0.1); tone(460, 'sine', 0.12, 0.1, 0.09); },
+  turnStart() { tone(480, 'sine', 0.14, 0.14); tone(600, 'sine', 0.1, 0.1, 0.12); },
+  wise()      { [523,659,784].forEach((f,i) => tone(f,'sine',0.22,0.18,i*0.08)); },
+  unwise()    { tone(280,'sawtooth',0.12,0.12); tone(220,'sawtooth',0.2,0.1,0.12); },
+  star()      { tone(1046,'sine',0.18,0.2); tone(1318,'sine',0.14,0.15,0.1); },
+  positive()  { [523,659,784,1047,1318].forEach((f,i) => tone(f,'sine',0.3,0.2,i*0.09)); },
+  negative()  { [440,370,300,260].forEach((f,i) => tone(f,'sine',0.25,0.12,i*0.13)); },
+  back()      { tone(400,'sine',0.08,0.1); tone(320,'sine',0.08,0.08,0.07); }
+};
+
+/* ================================================================
+   CONFETTI
+================================================================ */
+function launchConfetti() {
+  const c = document.createElement('canvas');
+  c.id = 'confetti-canvas';
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d');
+  c.width = innerWidth; c.height = innerHeight;
+
+  const cols = ['#3b82f6','#10b981','#f59e0b','#8b5cf6','#ef4444','#06b6d4','#f472b6'];
+  const shapes = ['rect','circle','line'];
+  const pieces = Array.from({length:160}, () => ({
+    x: Math.random() * c.width,
+    y: -15 - Math.random() * 220,
+    r: 4 + Math.random() * 7,
+    col: cols[Math.floor(Math.random()*cols.length)],
+    shape: shapes[Math.floor(Math.random()*shapes.length)],
+    rot: Math.random() * Math.PI * 2,
+    vx: (Math.random()-0.5) * 3.5,
+    vy: 2.8 + Math.random() * 3.5,
+    vr: (Math.random()-0.5) * 0.18,
+    op: 1
+  }));
+
+  let raf;
+  (function draw() {
+    ctx.clearRect(0,0,c.width,c.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      if (p.y > c.height*0.65) p.op -= 0.022;
+      if (p.op <= 0) return;
+      alive = true;
+      ctx.save();
+      ctx.globalAlpha = p.op;
+      ctx.fillStyle = p.col;
+      ctx.strokeStyle = p.col;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      if (p.shape === 'rect') {
+        ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r * 1.7);
+      } else if (p.shape === 'circle') {
+        ctx.beginPath(); ctx.arc(0,0,p.r/2,0,Math.PI*2); ctx.fill();
+      } else {
+        ctx.lineWidth = 2; ctx.beginPath();
+        ctx.moveTo(-p.r, 0); ctx.lineTo(p.r, 0); ctx.stroke();
+      }
+      ctx.restore();
+    });
+    if (alive) raf = requestAnimationFrame(draw);
+    else c.remove();
+  })();
+  setTimeout(() => { cancelAnimationFrame(raf); c.remove(); }, 5000);
+}
+
+/* ================================================================
+   TYPEWRITER
+================================================================ */
+let twTimer = null;
+let twDone = false;
+
+function typeWriter(text, speed = 16) {
+  const el = document.getElementById('tw-text');
+  const cur = document.getElementById('tw-cursor');
+  if (twTimer) clearTimeout(twTimer);
+  el.textContent = '';
+  cur.style.display = 'inline-block';
+  twDone = false;
+  let i = 0;
+  let charCount = 0;
+  function step() {
+    if (i < text.length) {
+      el.textContent += text[i];
+      i++; charCount++;
+      if (charCount % 7 === 0) SFX.typeChar();
+      twTimer = setTimeout(step, speed);
+    } else {
+      cur.style.display = 'none';
+      twDone = true;
+    }
+  }
+  step();
+}
+
+function skipTypewriter(fullText) {
+  if (twTimer) clearTimeout(twTimer);
+  document.getElementById('tw-text').textContent = fullText;
+  document.getElementById('tw-cursor').style.display = 'none';
+  twDone = true;
+}
+
+/* ================================================================
+   RIPPLE
+================================================================ */
+function addRipple(btn, e) {
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 1.6;
+  const r = document.createElement('span');
+  r.className = 'ripple';
+  r.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+  btn.appendChild(r);
+  r.addEventListener('animationend', () => r.remove());
+}
+
+/* ================================================================
+   GAME STATE
+================================================================ */
+let currentPath = null;
+let currentTurn  = 0;
+let score        = 0;
+let choiceLocked = false;
+const completedPaths = new Set();
+
+/* ================================================================
+   SCREEN MANAGEMENT
+================================================================ */
+function showScreen(id) {
+  document.querySelectorAll('.game-screen').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: document.querySelector('.game-wrap').offsetTop - 80, behavior: 'smooth' });
+}
+
+/* ================================================================
+   SCORE ORBS
+================================================================ */
+function updateOrbs() {
+  const path = paths[currentPath];
+  for (let i = 0; i < 3; i++) {
+    const orb = document.getElementById('orb-' + i);
+    orb.className = 'score-orb ' + path.orbClass;
+    if (i < score) {
+      orb.classList.add('filled');
+    }
+  }
+}
+
+/* ================================================================
+   TURN DOTS
+================================================================ */
+function updateDots() {
+  for (let i = 0; i < 3; i++) {
+    const dot = document.querySelector('[data-dot="' + i + '"]');
+    dot.className = 'turn-dot';
+    if (i < currentTurn)      dot.classList.add('done');
+    else if (i === currentTurn) dot.classList.add('active');
+  }
+}
+
+/* ================================================================
+   GAME FUNCTIONS
+================================================================ */
+function startPath(pathIndex) {
+  SFX.click();
+  currentPath  = pathIndex;
+  currentTurn  = 0;
+  score        = 0;
+  choiceLocked = false;
+  renderTurn();
+  showScreen('screen-turn');
+}
+
+function renderTurn() {
+  const path = paths[currentPath];
+  const turn = path.turns[currentTurn];
+
+  // Label
+  const lbl = document.getElementById('turn-path-label');
+  lbl.textContent = path.label;
+  lbl.className = 'turn-path-label ' + path.labelClass;
+
+  // Dots and orbs
+  updateDots();
+  updateOrbs();
+
+  // Situation
+  document.getElementById('turn-title').textContent = turn.title;
+  typeWriter(turn.situation);
+
+  // Choices
+  document.getElementById('choice-a-text').textContent = turn.choices[0].text;
+  document.getElementById('choice-b-text').textContent = turn.choices[1].text;
+  document.getElementById('btn-a').disabled = false;
+  document.getElementById('btn-b').disabled = false;
+  document.getElementById('btn-a').className = 'choice-btn';
+  document.getElementById('btn-b').className = 'choice-btn';
+  choiceLocked = false;
+
+  SFX.turnStart();
+}
+
+function makeChoice(choiceIndex, event) {
+  if (choiceLocked) return;
+  choiceLocked = true;
+
+  const path   = paths[currentPath];
+  const turn   = path.turns[currentTurn];
+  const choice = turn.choices[choiceIndex];
+
+  // Ripple
+  const btn = document.getElementById(choiceIndex === 0 ? 'btn-a' : 'btn-b');
+  const otherBtn = document.getElementById(choiceIndex === 0 ? 'btn-b' : 'btn-a');
+  if (event) addRipple(btn, event);
+
+  // Chosen state
+  btn.classList.add(choice.wise ? 'chosen-wise' : 'chosen-unwise');
+  otherBtn.disabled = true;
+
+  // Sound
+  if (choice.wise) { SFX.wise(); score++; } else { SFX.unwise(); }
+
+  // Populate result screen
+  const badge = document.getElementById('verdict-badge');
+  if (choice.wise) {
+    badge.innerHTML = '<span class="verdict-badge verdict-wise">✓ Sharp Thinking</span>';
+  } else {
+    badge.innerHTML = '<span class="verdict-badge verdict-unwise">⚑ Room to Grow</span>';
+  }
+  document.getElementById('result-choice-echo').textContent = choice.text;
+  document.getElementById('result-text').textContent        = choice.result;
+
+  // Score bar
+  const pct = Math.round((score / 3) * 100);
+  const fill = document.getElementById('result-score-fill');
+  fill.style.width = pct + '%';
+  fill.style.background = paths[currentPath].scoreColor;
+  document.getElementById('result-score-label').textContent =
+    score + ' / 3 insight pts so far';
+
+  // Continue button label
+  document.getElementById('continue-btn').textContent =
+    currentTurn === 2 ? 'See Your Outcome →' : 'Continue →';
+
+  setTimeout(() => { SFX.transition(); showScreen('screen-result'); }, 260);
+}
+
+function nextTurn() {
+  SFX.click();
+  currentTurn++;
+  if (currentTurn >= 3) {
+    renderOutcome();
+    showScreen('screen-outcome');
+  } else {
+    renderTurn();
+    showScreen('screen-turn');
+  }
+}
+
+function renderOutcome() {
+  const path       = paths[currentPath];
+  const isPositive = score >= 2;
+  const outcome    = isPositive ? path.outcomes.positive : path.outcomes.negative;
+
+  const card = document.getElementById('outcome-card');
+  card.className = 'outcome-card ' + (isPositive ? 'outcome-positive' : 'outcome-negative');
+
+  document.getElementById('outcome-icon').textContent  = isPositive ? '🌱' : '💡';
+  document.getElementById('outcome-title').textContent = outcome.title;
+  document.getElementById('outcome-text').textContent  = outcome.text;
+  document.getElementById('outcome-meta').textContent  = score + ' of 3 decisions built real understanding';
+
+  // Animate stars
+  const starsLit = score; // 0-3 stars
+  ['star-0','star-1','star-2'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    el.className = 'star';
+    setTimeout(() => {
+      el.classList.add(i < starsLit ? 'lit' : 'dim');
+      if (i < starsLit) SFX.star();
+    }, 350 + i * 210);
+  });
+
+  if (isPositive) {
+    setTimeout(() => { SFX.positive(); launchConfetti(); }, 300);
+  } else {
+    setTimeout(() => SFX.negative(), 300);
+  }
+
+  // Mark path completed
+  completedPaths.add(currentPath);
+}
+
+function goToMenu() {
+  SFX.back();
+  currentPath  = null;
+  currentTurn  = 0;
+  score        = 0;
+  choiceLocked = false;
+
+  // Update completed badges on cards
+  completedPaths.forEach(idx => {
+    const card = document.getElementById('card-' + idx);
+    if (card && !card.querySelector('.completed-badge')) {
+      card.classList.add('completed');
+      const badge = document.createElement('div');
+      badge.className = 'completed-badge';
+      badge.textContent = 'Played';
+      card.appendChild(badge);
+    }
+  });
+
+  showScreen('screen-menu');
+}
+
+/* Hover sounds on path cards */
+document.querySelectorAll('.path-card').forEach(card => {
+  card.addEventListener('mouseenter', () => SFX.hover());
+});
+
+/* Skip typewriter on situation card click */
+document.querySelector('.situation-card') && document.querySelector('.situation-card').addEventListener('click', () => {
+  const turn = paths[currentPath] && paths[currentPath].turns[currentTurn];
+  if (turn && !twDone) skipTypewriter(turn.situation);
+});
+</script>
+</body>
+</html>
